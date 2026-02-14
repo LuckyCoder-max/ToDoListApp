@@ -1,6 +1,7 @@
 ﻿using Microsoft.Extensions.Logging;
+using ToDoListApp;
 
-namespace ToDoListApp
+namespace To_Do_List_App
 {
     public static class MauiProgram
     {
@@ -15,9 +16,7 @@ namespace ToDoListApp
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
 
-#if DEBUG
-    		builder.Logging.AddDebug();
-#endif
+            builder.Logging.AddDebug();
 
             return builder.Build();
         }
