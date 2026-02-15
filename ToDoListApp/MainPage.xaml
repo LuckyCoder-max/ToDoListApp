@@ -24,15 +24,18 @@
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
                         <StackLayout Orientation="Horizontal" Padding="8" Spacing="8">
-                            <CheckBox IsChecked="{Binding IsCompleted}" />
+                            <StackLayout.GestureRecognizers>
+                                <TapGestureRecognizer NumberOfTapsRequired="2" Tapped="OnTaskDoubleTapped" CommandParameter="{Binding .}" />
+                            </StackLayout.GestureRecognizers>
+
                             <Label Text="{Binding Text}" HorizontalOptions="FillAndExpand" />
-                            <Button Text="Delete" Clicked="OnDeleteTaskClicked" CommandParameter="{Binding .}" />
+                            <Label Text="{Binding CreatedAt, StringFormat='{}{0:MMM d, yyyy HH:mm}'}" VerticalOptions="Center" Margin="8,0" />
                         </StackLayout>
                     </DataTemplate>
                 </CollectionView.ItemTemplate>
             </CollectionView>
 
-            <Button Text="Clear completed" Clicked="OnClearCompletedClicked" HorizontalOptions="End" />
+            <Button Text="Clear" Clicked="OnClearCompletedClicked" HorizontalOptions="End" />
         </StackLayout>
     </Grid>
 

@@ -11,7 +11,6 @@ namespace ToDoListApp
             InitializeComponent();
             BindingContext = this;
 
-            // sample
             Tasks.Add(new TaskItem { Text = "Finish project report" });
             Tasks.Add(new TaskItem { Text = "Buy groceries" });
         }
@@ -26,24 +25,33 @@ namespace ToDoListApp
 
         private void OnClearCompletedClicked(object? sender, EventArgs e)
         {
-            for (int i = Tasks.Count - 1; i >= 0; i--)
-                if (Tasks[i].IsCompleted)
-                    Tasks.RemoveAt(i);
+            Tasks.Clear();
         }
 
-        private void OnDeleteTaskClicked(object? sender, EventArgs e)
+        private void OnTaskDoubleTapped(object? sender, EventArgs e)
         {
-            if (sender is Button btn && btn.CommandParameter is TaskItem t)
+            if (sender is BindableObject b && b.BindingContext is TaskItem t)
             {
                 if (Tasks.Contains(t)) Tasks.Remove(t);
+            }
+            else if (sender is Button btn && btn.CommandParameter is TaskItem tp)
+            {
+                if (Tasks.Contains(tp)) Tasks.Remove(tp);
             }
         }
     }
 
     public class TaskItem : System.ComponentModel.INotifyPropertyChanged
     {
+        public TaskItem()
+        {
+            CreatedAt = DateTime.Now;
+        }
+
         public string? Text { get; set; }
-        public bool IsCompleted { get; set; }
+
+        public DateTime CreatedAt { get; }
+
         public event System.ComponentModel.PropertyChangedEventHandler? PropertyChanged;
     }
 }
